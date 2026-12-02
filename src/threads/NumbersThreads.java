@@ -13,8 +13,9 @@ public class NumbersThreads {
     public static void main(String[] args) {
         String filePath = "data/numbers.txt";
 
-        // generateSampleSize(filePath, 50_000_000);
+         generateSampleSize(filePath, 50_000_000);
 
+//        long startTime = System.currentTimeMillis();
         long startTime = System.nanoTime();
         List<Integer> numbers = loadFile(filePath);
         long stopTime = System.nanoTime();

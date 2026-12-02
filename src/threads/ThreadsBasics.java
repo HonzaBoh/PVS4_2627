@@ -17,6 +17,8 @@ public class ThreadsBasics {
         System.out.println("Nyni by se neco melo dit jinde...");
         System.out.println(Thread.activeCount());
 
+
+
         Runnable alfred = () -> {
           //nyni jsme v run()
             System.out.println(Thread.currentThread().getName());
