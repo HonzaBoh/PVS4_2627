@@ -1,0 +1,17 @@
+(DiceRoller) Simulace:
+Házení 2 kostek.
+Po dobu 15 sekund budete každých 0.5 vteřin simulovat hody dvou kostek.
+Každé 3 vteřiny vypíšete, kolik hodů padlo celkem, kolikrát padla 6 a kolikrát se stalo, že padla 2 stejná čísla.
+Po konci 15 vteřin simulace házení kostkou se program sám ukončí.
+----
+(FilePrinting) Korigování s uživatelským vstupem
+Vlákno vytváří soubory data_.txt:
+data1.txt, data2.txt....
+....každé 4 vteřiny
+Do nich dá 20 náhodných čísel od -20, 20
+Zároveň ale poslouchá Scanner, zda nezadáte 1 z příkazů:
+1) exit - ukončí ptaní se Scannerem a ukončí celý program
+2) fast - nastaví interval psaní na 2 vteřiny
+3) slow - nastaví interval psaní na 8 vteřin
+4) inter 20 200 - přenastaví interval náhodných čísel, která se do souboru zapisují (např. na 20 až 200)
+Jiný příkaz neakceptuje, předpokládejte, že uživatel zadá příkaz 'inter a b' správně a bude se jednat o čísla.
