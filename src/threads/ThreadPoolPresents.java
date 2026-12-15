@@ -3,22 +3,26 @@ package threads;
 import java.io.*;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 public class ThreadPoolPresents {
-    public static List<Present> presentList = new ArrayList<>();
+    public static List<Present> presentList = Collections.synchronizedList(new ArrayList<>());
 
-    public static void loadOneFile(String path){
-        try ( BufferedReader br = new BufferedReader(new FileReader(Path.of(path).toFile()))){
+    public static void loadOneFile(String path) {
+        try (BufferedReader br = new BufferedReader(new FileReader(Path.of(path).toFile()))) {
             String line;
-            while((line = br.readLine()) != null){
+            while ((line = br.readLine()) != null) {
                 String[] tokens = line.trim().split(";");
 
                 presentList.add(new Present(
-                    tokens[0],
-                    tokens[1],
-                    Integer.parseInt(tokens[2]),
-                    Boolean.parseBoolean(tokens[3])
+                        tokens[0],
+                        tokens[1],
+                        Integer.parseInt(tokens[2]),
+                        Boolean.parseBoolean(tokens[3])
                 ));
             }
 
@@ -33,19 +37,31 @@ public class ThreadPoolPresents {
     public static void main(String[] args) {
         String path = "data/darky/";
         String fileName = "seznam";
+        int threadCount = 8;
 
         // pocet souboru A SLOZEK ve slozce "path"
         int fileCount = new File(path).listFiles().length;
 
+        ExecutorService threadPool = Executors.newFixedThreadPool(threadCount);
         for (int i = 0; i < fileCount; i++) {
-            loadOneFile(path + fileName + i + ".txt");
+            int fileNumber = i;
+            threadPool.submit(() -> {
+                loadOneFile(path + fileName + fileNumber + ".txt");
+            });
+        }
+
+        threadPool.shutdown();
+        try {
+            threadPool.awaitTermination(Long.MAX_VALUE, TimeUnit.MILLISECONDS);
+        } catch (InterruptedException e) {
+            System.err.println("Thread has died");
         }
 
         System.out.println(presentList.size());
     }
 }
 
-class Present{
+class Present {
     String recepient;
     String itemName;
     int qty;
