@@ -11,6 +11,15 @@ import java.util.concurrent.TimeUnit;
 
 public class ThreadPoolPresents {
     public static List<Present> presentList = Collections.synchronizedList(new ArrayList<>());
+    //objednavky 3+ kvantita (bohate rodice)
+    public static List<Present> whales = Collections.synchronizedList(new ArrayList<>());
+    //rozbite :(
+    public static List<Present> leftovers = Collections.synchronizedList(new ArrayList<>());
+    // chude - zebraci
+    public static List<Present> beggars = Collections.synchronizedList(new ArrayList<>());
+    // funkcni - rodice pravnici, zalovali by nas
+    public static List<Present> qualityControl = Collections.synchronizedList(new ArrayList<>());
+
 
     public static void loadOneFile(String path) {
         try (BufferedReader br = new BufferedReader(new FileReader(Path.of(path).toFile()))) {
@@ -18,12 +27,24 @@ public class ThreadPoolPresents {
             while ((line = br.readLine()) != null) {
                 String[] tokens = line.trim().split(";");
 
-                presentList.add(new Present(
+
+
+                Present toDo = new Present(
                         tokens[0],
                         tokens[1],
                         Integer.parseInt(tokens[2]),
                         Boolean.parseBoolean(tokens[3])
-                ));
+                );
+                if (toDo.qty >= 3){
+                    whales.add(toDo);
+                } else {
+                    beggars.add(toDo);
+                }
+                if (toDo.isDefective){
+                    leftovers.add(toDo);
+                } else {
+                    qualityControl.add(toDo);
+                }
             }
 
         } catch (FileNotFoundException e) {
@@ -62,13 +83,13 @@ public class ThreadPoolPresents {
 }
 
 class Present {
-    String recepient;
+    String recipient;
     String itemName;
     int qty;
     boolean isDefective;
 
-    public Present(String recepient, String itemName, int qty, boolean isDefective) {
-        this.recepient = recepient;
+    public Present(String recipient, String itemName, int qty, boolean isDefective) {
+        this.recipient = recipient;
         this.itemName = itemName;
         this.qty = qty;
         this.isDefective = isDefective;
@@ -77,7 +98,7 @@ class Present {
     @Override
     public String toString() {
         return "Present{" +
-                "recepient='" + recepient + '\'' +
+                "recipient='" + recipient + '\'' +
                 ", itemName='" + itemName + '\'' +
                 ", qty=" + qty +
                 ", isDefective=" + isDefective +

@@ -8,31 +8,31 @@ public class CountDownPool {
     public static void main(String[] args) throws InterruptedException {
         int threadCount = 5;
         int threadIncreaseLimit = 100_000;
+//
+//        System.out.println("Unsafe:");
+//        CounterUnsafe counterUnsafe = new CounterUnsafe();
+//
+//        ExecutorService exec = Executors.newFixedThreadPool(threadCount);
+//        for (int i = 0; i < threadCount; i++) {
+//            exec.submit( () -> {
+//                for (int j = 0; j < threadIncreaseLimit; j++) {
+//                    counterUnsafe.increase();
+//                }
+//                System.out.println("Kdyz skoncil thread, dopocital se k " + counterUnsafe.getCount());
+//            } );
+//        }
+//
+//        exec.shutdown();
+//        exec.awaitTermination(Long.MAX_VALUE, TimeUnit.MILLISECONDS);
 
-        System.out.println("Unsafe:");
-        CounterUnsafe counterUnsafe = new CounterUnsafe();
-
-        ExecutorService exec = Executors.newFixedThreadPool(threadCount);
-        for (int i = 0; i < threadCount; i++) {
-            exec.submit( () -> {
-                for (int j = 0; j < threadIncreaseLimit; j++) {
-                    counterUnsafe.increase();
-                }
-                System.out.println("Kdyz skoncil thread, dopocital se k " + counterUnsafe.getCount());
-            } );
-        }
-
-        exec.shutdown();
-        exec.awaitTermination(Long.MAX_VALUE, TimeUnit.MILLISECONDS);
-
-        int expected = threadCount * threadIncreaseLimit;
-        System.out.println("Expected: " + expected);
-        System.out.println("Actual: " + counterUnsafe.getCount());
+//        int expected = threadCount * threadIncreaseLimit;
+//        System.out.println("Expected: " + expected);
+//        System.out.println("Actual: " + counterUnsafe.getCount());
 
         System.out.println("\n Safe:");
         CounterSafe counterSafe = new CounterSafe();
 
-        exec = Executors.newFixedThreadPool(threadCount);
+       ExecutorService exec = Executors.newFixedThreadPool(threadCount);
         for (int i = 0; i < threadCount; i++) {
             exec.submit( () -> {
                 for (int j = 0; j < threadIncreaseLimit; j++) {
@@ -45,7 +45,7 @@ public class CountDownPool {
         exec.shutdown();
         exec.awaitTermination(Long.MAX_VALUE, TimeUnit.MILLISECONDS);
 
-        expected = threadCount * threadIncreaseLimit;
+        int expected = threadCount * threadIncreaseLimit;
         System.out.println("Expected: " + expected);
         System.out.println("Actual: " + counterSafe.getCount());
 

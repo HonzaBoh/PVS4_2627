@@ -12,10 +12,10 @@ public class GenData {
 
 
     public static void main(String[] args) {
-        String folder = "darky";
+        String folder = "data/darky";
         String name = "seznam";
         int amount = 64;
-        int lines = 1_000_000;
+        int lines = 100_000;
 
         List<String> names = List.of(
                 "Kuba", "Matěj", "Tobias", "Alois",
