@@ -1,4 +1,4 @@
-package exams.threads.coords;
+package exams.threads;
 
 import java.io.FileWriter;
 import java.io.IOException;
